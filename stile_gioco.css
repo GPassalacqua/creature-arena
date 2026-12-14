@@ -1,0 +1,306 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #0f172a; color: #f8fafc; height: 100vh; overflow: hidden; }
+
+#layout-principale { display: flex; width: 100%; height: 100vh; }
+
+/* COLONNA SINISTRA 80% - con flex: 1 per adattarsi senza sbordare */
+#area-gioco {
+  flex: 1; /* Evita che la colonna destra spinga fuori schermo l'area di gioco */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1e293b;
+  border-right: 2px solid #334155;
+  height: 100vh; /* Blocca l'altezza esatta alla finestra */
+}
+
+#barra-superiore {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 14px; background: #0f172a; border-bottom: 1px solid #334155;
+}
+#titolo-gioco strong { font-size: 1.2em; color: #38bdf8; margin-right: 10px; }
+#badge-zona {
+  background: #334155; padding: 3px 10px; border-radius: 12px; font-size: 0.85em;
+}
+
+#barra-donazioni { display: flex; gap: 6px; }
+.btn-dona {
+  border: none; color: #fff; padding: 5px 10px; border-radius: 6px;
+  font-size: 0.8em; font-weight: bold; cursor: pointer;
+}
+.btn-dona:hover { opacity: 0.88; }
+
+#barra-zone {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: #162032;
+  overflow-x: auto;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0; /* Impedisce alla barra dei biomi di schiacciarsi */
+}
+.btn-zona {
+  background: #334155; color: #e2e8f0; border: 1px solid #475569;
+  padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.82em; white-space: nowrap;
+}
+.btn-zona.attiva { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: bold; }
+
+/* NUOVO STILE PER IL PULSANTE GUIDA NELLA BARRA BIOMI */
+#btn-guida {
+  margin-left: auto; /* Lo spinge tutto a destra nella barra dei biomi */
+  background: #16a34a;
+  color: #fff;
+  border: 1px solid #22c55e;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0; /* Impedisce che venga schiacciato */
+}
+#btn-guida:hover {
+  background: #15803d;
+}
+
+#schermo-principale { flex: 1; position: relative; overflow: hidden; padding: 14px; }
+.nascosto { display: none !important; }
+
+/* PUNTI CLICCABILI SULLA MAPPA */
+#vista-mappa {
+  width: 100%; height: 100%; border-radius: 12px; position: relative;
+  border: 2px solid #475569; transition: background 0.3s;
+}
+.punto-caccia {
+  position: absolute; transform: translate(-50%, -50%);
+  background: rgba(15, 23, 42, 0.82); color: #fff; border: 2px solid #facc15;
+  padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 0.85em;
+}
+.punto-caccia:hover { transform: translate(-50%, -50%) scale(1.1); background: #0284c7; }
+
+/* BARRA SQUADRA IN BASSO */
+#barra-squadra {
+  display: flex; align-items: center; gap: 10px; padding: 8px 14px;
+  background: #0f172a; border-top: 1px solid #334155; min-height: 76px;
+}
+.etichetta-squadra { font-size: 0.85em; font-weight: bold; color: #94a3b8; }
+#slot-squadra { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
+.card-pet-mini {
+  display: flex; align-items: center; gap: 6px; background: #1e293b;
+  padding: 4px 10px; border-radius: 8px; border: 2px solid #64748b; font-size: 0.8em;
+}
+
+/* COLONNA DESTRA 20% DIVISA IN 3 PARTI */
+#colonna-chat {
+  width: 20%; min-width: 250px; display: flex; flex-direction: column;
+  background: #0f172a; height: 100vh;
+}
+.titolo-sezione {
+  background: #1e293b; padding: 5px 8px; font-size: 0.78em; font-weight: bold;
+  color: #38bdf8; border-bottom: 1px solid #334155; border-top: 1px solid #334155;
+}
+#chat-parte-1 { min-height: 115px; flex-shrink: 0; padding: 4px; }
+#chat-parte-2 { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+#chat-parte-3 { height: 26%; flex-shrink: 0; overflow-y: auto; padding: 6px; font-size: 0.78em; color: #cbd5e1; }
+#lista-amici-online {
+  flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+}
+.amico-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+  padding: 6px 8px; font-size: 0.8em;
+}
+.amico-info { display: flex; align-items: center; gap: 6px; }
+.stato-online {
+  width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block;
+}
+.amico-zona { display: block; font-size: 0.75em; color: #94a3b8; }
+
+/* PULSANTE CHAT NELLA COLONNA DESTRA */
+#btn-apri-chat {
+  flex: 1;
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 0.8em;
+  font-weight: bold;
+  cursor: pointer;
+}
+#btn-apri-chat:hover {
+  background: #0369a1;
+}
+
+/* FINESTRELLA LATERALE STILE SMARTPHONE */
+#finestra-smartphone {
+  position: fixed;
+  top: 45px;
+  right: 21%;
+  width: 340px;
+  height: 540px;
+  max-height: calc(100vh - 65px);
+  background: #0b1120;
+  border: 3px solid #475569;
+  border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+#smartphone-header {
+  background: #1e293b;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #334155;
+}
+.smartphone-speaker {
+  width: 36px;
+  height: 4px;
+  background: #475569;
+  border-radius: 4px;
+}
+.smartphone-titolo {
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #38bdf8;
+}
+#btn-chiudi-chat {
+  background: #334155;
+  color: #f8fafc;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 0.8em;
+  cursor: pointer;
+  line-height: 24px;
+  text-align: center;
+}
+#btn-chiudi-chat:hover {
+  background: #ef4444;
+}
+
+#smartphone-schermo {
+  flex: 1;
+  width: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+#frame-chat {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#smartphone-footer {
+  background: #1e293b;
+  padding: 8px 0;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #334155;
+}
+.smartphone-home-bar {
+  width: 90px;
+  height: 4px;
+  background: #64748b;
+  border-radius: 4px;
+}
+/* GIOCATORI VISIBILI SULLA MAPPA (AMICI VS SCONOSCIUTI) */
+.giocatore-mappa {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  font-size: 0.8em;
+  z-index: 20;
+  transition: transform 0.2s;
+}
+.giocatore-mappa:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  z-index: 30;
+}
+
+/* Stile Amico */
+.giocatore-mappa.amico {
+  border: 2px solid #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+}
+.giocatore-mappa.amico .nome-giocatore {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+/* Stile Giocatore Qualsiasi (Sconosciuto) */
+.giocatore-mappa.sconosciuto {
+  border: 2px solid #94a3b8;
+}
+.giocatore-mappa.sconosciuto .nome-giocatore {
+  color: #e2e8f0;
+  font-weight: bold;
+}
+
+.avatar-cerchio {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #fff;
+}
+.giocatore-mappa.amico .avatar-cerchio { background: #16a34a; }
+.giocatore-mappa.sconosciuto .avatar-cerchio { background: #475569; }
+
+.btn-mappa-azione {
+  border: none;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 0.75em;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+}
+.btn-mappa-chat { background: #0284c7; }
+.btn-mappa-chat:hover { background: #0369a1; }
+.btn-mappa-aggiungi { background: #64748b; }
+.btn-mappa-aggiungi:hover { background: #22c55e; }
+
+/* Spinge il nuovo pulsante Guida a destra nella barra biomi */
+.btn-guida-barra {
+  margin-left: auto;
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid #22c55e;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82em;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-guida-barra:hover {
+  background: #15803d;
+}
+
+/* Nasconde il vecchio pulsante ? Guida in fondo alla pagina */
+body > button {
+  display: none !important;
+}

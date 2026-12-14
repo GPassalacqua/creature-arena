@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alleanza Pet - Clone Miscrits Multilingua</title>
+  <link rel="stylesheet" href="stile_gioco.css">
+</head>
+<body>
+  <!-- Elementi nascosti per compatibilita con game-auth.js -->
+  <div id="login-screen" class="nascosto">
+    <p id="login-msg"></p>
+    <input id="player-nick" type="hidden">
+    <select id="player-lang"></select>
+    <button id="btn-enter-game" type="button"></button>
+  </div>
+
+  <div id="layout-principale">
+
+    <!-- COLONNA SINISTRA 80%: GIOCO -->
+    <main id="area-gioco">
+      <header id="barra-superiore">
+        <div id="titolo-gioco">
+          <strong data-ui>Alleanza Pet</strong>
+          <span id="badge-zona" data-ui>Piazza della Citta</span>
+        </div>
+        <div id="barra-donazioni"></div>
+      </header>
+
+<nav id="barra-zone">
+  <!-- I biomi verranno inseriti prima di questo pulsante -->
+  <button id="btn-guida-fisso" class="btn-guida-barra" type="button" title="Guida">
+    ?? <span data-ui>Guida</span>
+  </button>
+</nav>
+
+
+      <section id="schermo-principale">
+        <div id="vista-mappa"></div>
+        <div id="vista-battaglia" class="nascosto"></div>
+        <div id="vista-scambio" class="nascosto"></div>
+      </section>
+
+      <footer id="barra-squadra">
+        <span class="etichetta-squadra" data-ui>La tua Squadra Pet:</span>
+        <div id="slot-squadra"></div>
+      </footer>
+    </main>
+
+    <!-- COLONNA DESTRA 20%: SCAMBI, AMICI ONLINE E DIARIO -->
+    <aside id="colonna-chat">
+      <div id="chat-parte-1">
+        <div class="titolo-sezione" data-ui>Giocatori in Citta e Scambi</div>
+        <div id="pulsanti-rapidi-destra" style="display:flex; gap:6px; padding:6px 4px 2px 4px;">
+          <button id="btn-apri-chat" type="button" title="Apri Chat Multilingua">
+            &#128172; <span data-ui>Chat</span>
+          </button>
+        </div>
+        <div id="lista-giocatori-citta"></div>
+      </div>
+
+
+      <div id="chat-parte-2">
+        <div class="titolo-sezione" data-ui>Amici Online</div>
+        <div id="lista-amici-online"></div>
+      </div>
+
+      <div id="chat-parte-3">
+        <div class="titolo-sezione" data-ui>Diario Catture e Scambi</div>
+        <div id="log-eventi-gioco"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- PULSANTE FLOTTANTE PER APRIRE LA CHAT SMARTPHONE -->
+<!--  <button id="btn-apri-chat" type="button" title="Apri Chat Multilingua">
+    &#128172; <span data-ui>Chat</span>
+  </button>  -->
+
+  <!-- FINESTRELLA LATERALE STILE SMARTPHONE -->
+  <div id="finestra-smartphone" class="nascosto">
+    <div id="smartphone-header">
+      <span class="smartphone-speaker"></span>
+      <span class="smartphone-titolo" data-ui>Chat Multilingua</span>
+      <button id="btn-chiudi-chat" type="button" title="Chiudi">&#10006;</button>
+    </div>
+    <div id="smartphone-schermo">
+      <iframe id="frame-chat" title="Chat Multilingua"></iframe>
+    </div>
+    <div id="smartphone-footer">
+      <span class="smartphone-home-bar"></span>
+    </div>
+  </div>
+
+<!--  <script src="../game-auth.js"></script>  -->
+  <script src="../ml-chat-it/lingue.js"></script>
+  <script src="../ml-chat-it/ui-traduttore.js"></script>
+  <script src="config.js"></script>
+  <script src="creature_dati.js"></script>
+  <script src="mappe_grafica.js"></script>
+  <script src="citta_mappa.js"></script>
+  <script src="battaglia_scambi.js"></script>
+  <script src="tutor_guida.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (typeof applicaLinguaInterfaccia === "function") {
+        applicaLinguaInterfaccia();
+      }
+    });
+  </script>
+</body>
+</html>
