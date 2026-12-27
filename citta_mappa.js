@@ -176,6 +176,8 @@ function disegnaBarraZone() {
   nav.appendChild(btnGuida);
 }
 
+let posEsploratore = { x: 220, y: 240 };
+
 function cambiaZona(idZona) {
   zonaCorrente = idZona;
   document.getElementById("vista-battaglia").classList.add("nascosto");
@@ -192,31 +194,84 @@ function cambiaZona(idZona) {
   mappa.innerHTML = "";
 
   if (idZona === "citta") {
+    mappa.style.overflow = "hidden";
     renderMappaCittaIllustrata(mappa);
     disegnaGiocatoriSuMappa(mappa, idZona);
     if (typeof applicaLinguaInterfaccia === "function") applicaLinguaInterfaccia();
     return;
   }
 
-  renderSfondoBioma(mappa, idZona);
+  mappa.style.overflow = "auto";
+  const mondo = document.createElement("div");
+  mondo.id = "mondo-esplorabile";
+  mondo.style.cssText = "position:relative; width:1400px; height:900px; background:" + dati.sfondo + "; cursor:crosshair; user-select:none;";
 
-  const posizioni = [
-    { x: 25, y: 35 }, { x: 70, y: 30 }, { x: 50, y: 72 }
+  mondo.innerHTML = `
+    <svg viewBox="0 0 1400 900" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+      <path d="M 0 580 Q 340 490 660 560 T 1400 470" fill="none" stroke="#0284c7" stroke-width="58" opacity="0.65"/>
+      <path d="M 0 580 Q 340 490 660 560 T 1400 470" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-dasharray="28 18" opacity="0.55"/>
+      <ellipse cx="980" cy="240" rx="135" ry="82" fill="#0369a1" stroke="#38bdf8" stroke-width="5" opacity="0.82"/>
+      <g transform="translate(260,150)"><rect x="22" y="45" width="16" height="36" fill="#78350f"/><circle cx="30" cy="30" r="38" fill="#14532d"/><circle cx="54" cy="40" r="26" fill="#166534"/></g>
+      <g transform="translate(560,190)"><rect x="22" y="45" width="16" height="36" fill="#78350f"/><circle cx="30" cy="30" r="42" fill="#14532d"/><circle cx="8" cy="42" r="24" fill="#15803d"/></g>
+      <circle cx="440" cy="350" r="24" fill="#15803d"/><circle cx="465" cy="356" r="19" fill="#22c55e"/>
+      <polygon points="710,330 745,275 790,285 815,335 760,348" fill="#475569" stroke="#94a3b8" stroke-width="3"/>
+      <g transform="translate(1150, 120)">
+        <path d="M 10 110 Q 10 15 85 15 Q 160 15 160 110 Z" fill="#1e293b" stroke="#64748b" stroke-width="5"/>
+        <path d="M 42 110 Q 42 45 85 45 Q 128 45 128 110 Z" fill="#020617"/>
+      </g>
+    </svg>
+  `;
+
+  const luoghi = [
+    { nome: (dati.punti && dati.punti.at(0)) || "Cespuglio Fitto", x: 455, y: 345, colore: "#16a34a" },
+    { nome: (dati.punti && dati.punti.at(1)) || "Albero Antico", x: 290, y: 185, colore: "#15803d" },
+    { nome: "Rocce Muschiate", x: 755, y: 315, colore: "#475569" },
+    { nome: "Laghetto Cristallino", x: 980, y: 240, colore: "#0284c7" },
+    { nome: "Riva del Fiume", x: 520, y: 555, colore: "#0369a1" },
+    { nome: (dati.punti && dati.punti.at(2)) || "Caverna Oscura", x: 1235, y: 205, colore: "#7c3aed" }
   ];
-  dati.punti.forEach((nomePunto, idx) => {
-    const pos = posizioni.at(idx % posizioni.length);
+
+  luoghi.forEach((p) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "punto-caccia";
     btn.setAttribute("data-ui", "");
-    btn.style.left = pos.x + "%";
-    btn.style.top = pos.y + "%";
-    btn.textContent = nomePunto;
-    btn.onclick = () => avviaIncontroSelvatico(idZona, nomePunto);
-    mappa.appendChild(btn);
+    btn.style.cssText = `position:absolute; left:${p.x}px; top:${p.y}px; transform:translate(-50%,-50%); background:${p.colore}; color:#fff; border:2px solid #facc15; padding:6px 12px; border-radius:12px; font-weight:bold; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.55); z-index:12;`;
+    btn.textContent = p.nome;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      muoviEsploratoreVerso(p.x, p.y, () => avviaIncontroSelvatico(idZona, p.nome));
+    };
+    mondo.appendChild(btn);
   });
 
-  disegnaGiocatoriSuMappa(mappa, idZona);
+  const pedina = document.createElement("div");
+  pedina.id = "pedina-esploratore";
+  pedina.style.cssText = `position:absolute; left:${posEsploratore.x}px; top:${posEsploratore.y}px; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%; background:#facc15; color:#0f172a; border:3px solid #fff; font-weight:bold; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.7); transition:left 0.45s ease, top 0.45s ease; z-index:20; pointer-events:none;`;
+  pedina.textContent = "TU";
+  mondo.appendChild(pedina);
+
+  mondo.onclick = (e) => {
+    const rect = mondo.getBoundingClientRect();
+    const nx = Math.max(30, Math.min(1370, Math.round(e.clientX - rect.left)));
+    const ny = Math.max(30, Math.min(870, Math.round(e.clientY - rect.top)));
+    muoviEsploratoreVerso(nx, ny, null);
+  };
+
+  mappa.appendChild(mondo);
+  disegnaGiocatoriSuMappa(mondo, idZona);
   if (typeof applicaLinguaInterfaccia === "function") applicaLinguaInterfaccia();
+}
+
+function muoviEsploratoreVerso(nx, ny, callbackArrivo) {
+  posEsploratore = { x: nx, y: ny };
+  const pedina = document.getElementById("pedina-esploratore");
+  const mappa = document.getElementById("vista-mappa");
+  if (pedina) { pedina.style.left = nx + "px"; pedina.style.top = ny + "px"; }
+  if (mappa) {
+    mappa.scrollTo({ left: Math.max(0, nx - mappa.clientWidth / 2), top: Math.max(0, ny - mappa.clientHeight / 2), behavior: "smooth" });
+  }
+  if (typeof callbackArrivo === "function") setTimeout(callbackArrivo, 480);
 }
 
 function calcolaStadio(livello) {
