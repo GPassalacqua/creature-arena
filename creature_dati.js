@@ -31,7 +31,7 @@ const CATALOGO_CREATURE = [
   { id: "c11", nome: "Bisonte", elemento: "Deserto", zona: "deserto", img: "IMG/Bisonte.png", hp: 125, att: 25 },
   { id: "c12", nome: "Blue Wolf", elemento: "Ghiaccio", zona: "ghiaccio", img: "IMG/Blue Wolf.png", hp: 110, att: 26 },
   { id: "c13", nome: "Brown Recluse", elemento: "Natura", zona: "bosco", img: "IMG/Brown Recluse Spider.jpg", hp: 90, att: 24 },
-  { id: "c14", nome: "Burmese", elemento: "Natura", zona: "bosco", img: "IMG/Burmesejpg", hp: 100, att: 23 },
+  { id: "c14", nome: "Burmese", elemento: "Natura", zona: "bosco", img: "IMG/Burmese.jpg", hp: 100, att: 23 },
   { id: "c15", nome: "Abdou", elemento: "Fuoco", zona: "vulcano", img: "IMG/Abdou.png", hp: 100, att: 25 },
   { id: "c16", nome: "Aenocampus", elemento: "Acqua", zona: "abissi", img: "IMG/Aenocampus.gif", hp: 115, att: 24 },
   { id: "c17", nome: "Alien Creature", elemento: "Acqua", zona: "abissi", img: "IMG/AlienCreature.png", hp: 110, att: 26 },
