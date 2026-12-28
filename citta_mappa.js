@@ -206,21 +206,9 @@ function cambiaZona(idZona) {
   mondo.id = "mondo-esplorabile";
   mondo.style.cssText = "position:relative; width:1400px; height:900px; background:" + dati.sfondo + "; cursor:crosshair; user-select:none;";
 
-  mondo.innerHTML = `
-    <svg viewBox="0 0 1400 900" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
-      <path d="M 0 580 Q 340 490 660 560 T 1400 470" fill="none" stroke="#0284c7" stroke-width="58" opacity="0.65"/>
-      <path d="M 0 580 Q 340 490 660 560 T 1400 470" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-dasharray="28 18" opacity="0.55"/>
-      <ellipse cx="980" cy="240" rx="135" ry="82" fill="#0369a1" stroke="#38bdf8" stroke-width="5" opacity="0.82"/>
-      <g transform="translate(260,150)"><rect x="22" y="45" width="16" height="36" fill="#78350f"/><circle cx="30" cy="30" r="38" fill="#14532d"/><circle cx="54" cy="40" r="26" fill="#166534"/></g>
-      <g transform="translate(560,190)"><rect x="22" y="45" width="16" height="36" fill="#78350f"/><circle cx="30" cy="30" r="42" fill="#14532d"/><circle cx="8" cy="42" r="24" fill="#15803d"/></g>
-      <circle cx="440" cy="350" r="24" fill="#15803d"/><circle cx="465" cy="356" r="19" fill="#22c55e"/>
-      <polygon points="710,330 745,275 790,285 815,335 760,348" fill="#475569" stroke="#94a3b8" stroke-width="3"/>
-      <g transform="translate(1150, 120)">
-        <path d="M 10 110 Q 10 15 85 15 Q 160 15 160 110 Z" fill="#1e293b" stroke="#64748b" stroke-width="5"/>
-        <path d="M 42 110 Q 42 45 85 45 Q 128 45 128 110 Z" fill="#020617"/>
-      </g>
-    </svg>
-  `;
+  if (typeof renderSfondoBioma === "function") {
+    renderSfondoBioma(mondo, idZona);
+  }
 
   const luoghi = [
     { nome: (dati.punti && dati.punti.at(0)) || "Cespuglio Fitto", x: 455, y: 345, colore: "#16a34a" },
