@@ -65,7 +65,7 @@ const CATALOGO_CREATURE = [
   { id: "c45", nome: "Alcelafo", elemento: "Deserto", zona: "deserto", img: "IMG/Alcelafo.png", hp: 105, att: 22 },
   { id: "c46", nome: "Alec", elemento: "Natura", zona: "bosco", img: "IMG/Alec.png", hp: 95, att: 23 },
   { id: "c47", nome: "Amoied", elemento: "Ghiaccio", zona: "ghiaccio", img: "IMG/Amoied.jpg", hp: 100, att: 22 },
-  { id: "c48", nome: "Asitad", elemento: "Deserto", zona: "deserto", img: "IMG/Asitad (2).jpg", hp: 100, att: 23 },
+  { id: "c48", nome: "Asitad", elemento: "Deserto", zona: "deserto", img: "IMG/Asitad.jpg", hp: 100, att: 23 },
   { id: "c49", nome: "Asthde", elemento: "Ghiaccio", zona: "ghiaccio", img: "IMG/Asthde.jpg", hp: 105, att: 23 },
   { id: "c50", nome: "Astin", elemento: "Natura", zona: "bosco", img: "IMG/Astin.jpg", hp: 95, att: 22 },
   { id: "c51", nome: "Baku", elemento: "Vento", zona: "cielo", img: "IMG/Baku.png", hp: 115, att: 25 },
@@ -95,5 +95,6 @@ const CATALOGO_CREATURE = [
   { id: "c75", nome: "Godzilla", elemento: "Fuoco", zona: "vulcano", img: "IMG/Godzilla.png", hp: 145, att: 30 },
   { id: "c76", nome: "Sitka", elemento: "Ghiaccio", zona: "ghiaccio", img: "IMG/Sitka.png", hp: 115, att: 25 },
   { id: "c77", nome: "Xifora", elemento: "Acqua", zona: "mare", img: "IMG/Xifora.png", hp: 110, att: 26 },
-  { id: "c78", nome: "BelgGreen", elemento: "Natura", zona: "bosco", img: "IMG/BelgGreen.jpg", hp: 105, att: 23 }
+  { id: "c78", nome: "BelgGreen", elemento: "Natura", zona: "bosco", img: "IMG/BelgGreen.png", hp: 105, att: 23 },
+  { id: "c79", nome: "Yeti", elemento: "Ghiaccio", zona: "ghiaccio", img: "IMG/Yeti.jpg", hp: 105, att: 23 }
 ];
